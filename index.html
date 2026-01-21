@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Una historia a tu lado</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #b11226, #ff5f8a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: white;
+        text-align: center;
+    }
+    h1 {
+        font-size: 2.5em;
+        z-index: 2;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: pink;
+        transform: rotate(45deg);
+        animation: float 8s infinite ease-in;
+        opacity: 0.8;
+    }
+    .heart::before,
+    .heart::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: pink;
+        border-radius: 50%;
+    }
+    .heart::before {
+        top: -10px;
+        left: 0;
+    }
+    .heart::after {
+        left: -10px;
+        top: 0;
+    }
+    @keyframes float {
+        0% { transform: translateY(100vh) rotate(45deg); }
+        100% { transform: translateY(-10vh) rotate(45deg); }
+    }
+</style>
+</head>
+<body>
+<h1>¿Quieres escribir una historia a mi lado? 💖</h1>
+
+<script>
+for (let i = 0; i < 30; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+}
+</script>
+</body>
+</html>
